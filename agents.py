@@ -158,7 +158,7 @@ class ZeroDict(dict):
         return dict.__getitem__(self, key)
 
 def MaterialEvaluation(board: chess.Board, player):
-    "Calculate the material advantage/disadvantage of given player versus opponent"
+    """Calculate the material advantage/disadvantage of given player versus opponent"""
     playerB = board.occupied_co[player]
     opponentB = board.occupied_co[not player]
     
@@ -176,6 +176,7 @@ def MaterialEvaluation(board: chess.Board, player):
     return playerMaterial - opponentMaterial
 
 def MobilityEvaluation(board: chess.Board, player):
+    """Calculate the mobility (number of legal moves) advantage/disadvantage of given player versus opponent"""
     tempBoard = board.copy(stack=False)
 
     tempBoard.turn = player
@@ -187,6 +188,7 @@ def MobilityEvaluation(board: chess.Board, player):
     return playerMobility - opponentMobility
 
 def AttackEvaluation(board: chess.Board, player):
+    """Calculate the attacking (number of pieces attacked) advantage/disadvantage of given player versus opponent"""
     playerAttacked = opponentAttacked = 0
     opponent = not player
     
@@ -205,6 +207,7 @@ def AttackEvaluation(board: chess.Board, player):
     return playerAttacked - opponentAttacked
 
 def CenterEvaluation(board: chess.Board, player):
+    """Calculate the center control (number of attackers of the center 4 squares) advantage/disadvantage of given player versus opponent"""
     opponent = not player
     center = [chess.D4, chess.E4, chess.D5, chess.E5]
 
@@ -216,7 +219,7 @@ def CenterEvaluation(board: chess.Board, player):
     return playerControl - opponentControl
 
 def FeatureExtractor(board: chess.Board, player):
-    """Extract features based on board analysis"""
+    """Extract features based on board analysis, including material, mobility, attacking, and center control"""
     feats = ZeroDict()
 
     feats["bias"] = 1.0
